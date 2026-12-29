@@ -26,7 +26,7 @@ changes are listed in `docs/decisions.md`.
 
 ## What hardware does it need?
 
-A laptop with an internet connection. Disk use and run time: not measured yet.
+Measured on 2026-12-29 (Intel(R) Core(TM) 5 210H, WSL2): 2.2G of disk for the software environment; the GitHub Actions run takes under a minute.
 
 ## How do I reproduce the analysis?
 

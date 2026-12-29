@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Spam or ham: a reproducible SMS classifier"
+type: software
+authors:
+  - given-names: "Alfaridzi"
+    family-names: "Dieza"
+repository-code: "https://github.com/dieza-alf4/sms-spam-reproducible"
+license: MIT
+version: 1.0.0
