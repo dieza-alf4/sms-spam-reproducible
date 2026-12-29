@@ -1,0 +1,7 @@
+data/raw/
+results/
+.pixi/
+.quarto/
+*.html
+*.quarto_ipynb
+__pycache__/
