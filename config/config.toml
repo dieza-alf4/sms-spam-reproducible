@@ -1,0 +1,5 @@
+# All analysis settings
+seeds = [42, 0, 1, 2, 3]
+test_size = 0.2
+max_length = 350   # drop messages with this many characters or more
+tolerance = 0.005  # allowed difference from the expected metrics
