@@ -1,0 +1,63 @@
+---
+title: "Spam or ham: does the best model depend on the random seed?"
+author: "Alfaridzi Dieza"
+date: today
+format:
+  html:
+    embed-resources: true
+---
+
+## Question
+
+Which of four classifiers detects SMS spam best, and does the answer stay the
+same when the train/test split changes?
+
+## Results
+
+```{python}
+#| echo: false
+#| label: tbl-summary
+#| tbl-cap: "Mean test scores over all seeds."
+import matplotlib.pyplot as plt
+import pandas as pd
+
+metrics = pd.read_csv("results/metrics.csv")
+summary = metrics.groupby("model")[["accuracy", "precision", "recall", "f1"]]
+summary.mean().sort_values("f1", ascending=False).round(4)
+```
+
+```{python}
+#| echo: false
+#| label: fig-f1
+#| fig-cap: "F1 score of each model for every seed."
+#| fig-alt: "Dot plot of the spam F1 score of four classifiers, one dot per random seed."
+table = metrics.pivot(index="seed", columns="model", values="f1")
+ax = table.T.plot(style="o", figsize=(8, 4))
+ax.set_ylabel("F1 (spam)")
+plt.show()
+```
+
+```{python}
+#| echo: false
+from IPython.display import Markdown
+
+winners = table.idxmax(axis=1)
+counts = ", ".join(f"{m}: {n} of {len(table)} seeds" for m, n in winners.value_counts().items())
+Markdown(f"Best model by F1 per seed: {counts}.")
+```
+
+## Software versions
+
+```{python}
+#| echo: false
+import platform
+from importlib.metadata import version
+
+packages = ["pandas", "scikit-learn", "matplotlib", "kagglehub"]
+rows = "\n".join(f"| {p} | {version(p)} |" for p in packages)
+Markdown(f"| Package | Version |\n|---|---|\n| Python | {platform.python_version()} |\n{rows}")
+```
+
+## Differences from the original notebook
+
+See `docs/decisions.md`.
